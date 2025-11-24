@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Lien de paiement</title>
+
+<!-- Fedapay Checkout -->
+<script src="https://cdn.fedapay.com/checkout.js?v=1.1.7"></script>
+
+<style>
+:root{
+  --bg:#08111F;
+  --card:#0D1E34;
+  --text:#E6EEF3;
+  --accent:#1ECBE1;
+  --radius:14px;
+  --shadow:0 10px 26px rgba(0,0,0,.32);
+  font-family:Inter, system-ui, sans-serif;
+}
+
+html,body{margin:0;padding:0;background:linear-gradient(180deg,#08111F,#091A30 60%);color:var(--text);}
+
+.container{max-width:1100px;margin:auto;padding:26px;}
+
+header{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:40px;}
+.logo{width:68px;height:68px;background:var(--accent);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#022229;margin-bottom:16px;}
+header h1{margin:0;font-size:32px;}
+.lead{font-size:15px;opacity:.9;margin-top:4px;}
+.notice{margin-top:8px;font-size:13px;color:rgba(255,255,255,0.75);}
+
+.modules-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:20px;
+}
+
+.module{
+  background:var(--card);
+  padding:22px;
+  border-radius:var(--radius);
+  text-decoration:none;
+  color:var(--text);
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.module:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.45);border:1px solid var(--accent);}
+.module .num{font-size:20px;font-weight:700;margin-bottom:6px;}
+.module .meta{font-size:14px;opacity:.50;}
+
+footer{margin-top:60px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.05);display:flex;justify-content:space-between;align-items:center;font-size:13px;opacity:.8;}
+.phone{padding:8px 12px;background:var(--card);border-radius:var(--radius);border:1px solid rgba(255,255,255,0.04);}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <header>
+    <div class="logo">ACTU</div>
+    <h1>Bienvenue chez ACTU</h1>
+    <div class="lead">Choisissez les modules de votre choix</div>
+    <div class="notice">Après paiement, vous recevrez votre fichier par email.<br>Si rien ne vient, envoyez le reçu du paiement ici : WhatsApp → <strong>+229 51537293</strong></div>
+  </header>
+
+  <main class="modules-grid">
+    <!-- Modules 1 à 12 -->
+    <div class="module" data-module="1">Pack 1 ( 5 Vidéos )<br><span class="meta">Prix : 5 01 XOF</span></div>
+    <div class="module" data-module="2">Pack 2 ( 5 Vidéos )<br><span class="meta">Prix : 5 02 XOF</span></div>
+    <div class="module" data-module="3">Pack 3 ( 5 Vidéos )<br><span class="meta">Prix : 5 03 XOF</span></div>
+    <div class="module" data-module="4">Pack 4 ( 5 Vidéos )<br><span class="meta">Prix : 5 04 XOF</span></div>
+    <div class="module" data-module="5">Pack 5 ( 5 Vidéos )<br><span class="meta">Prix : 5 05 XOF</span></div>
+    <div class="module" data-module="6">Pack 6 ( 5 Vidéos )<br><span class="meta">Prix : 5 06 XOF</span></div>
+    <div class="module" data-module="7">Pack 7 ( 5 Vidéos )<br><span class="meta">Prix : 5 07 XOF</span></div>
+    <div class="module" data-module="8">Pack 8 ( 5 Vidéos )<br><span class="meta">Prix : 5 08 XOF</span></div>
+    <div class="module" data-module="9">Pack 9 ( 5 Vidéos )<br><span class="meta">Prix : 5 09 XOF</span></div>
+    <div class="module" data-module="10">Pack 10 ( 5 Vidéos )<br><span class="meta">Prix : 5 10 XOF</span></div>
+    <div class="module" data-module="11">Pack 11 ( 5 Vidéos )<br><span class="meta">Prix : 5 11 XOF</span></div>
+    <div class="module" data-module="12">Pack 12 ( 5 Vidéos )<br><span class="meta">Prix : 5 12 XOF</span></div>
+    <div class="module" data-module="13">Pack 13 ( 5 Vidéos )<br><span class="meta">Prix : 5 13 XOF</span></div>
+    <div class="module" data-module="14">Pack 14 ( 5 Vidéos )<br><span class="meta">Prix : 5 14 XOF</span></div>
+    <div class="module" data-module="15">Pack 15 ( 5 Vidéos )<br><span class="meta">Prix : 5 015 XOF</span></div>
+
+
+
+  </main>
+
+  <footer>
+    <div class="phone">Support paiement : <strong>+2290151537293</strong></div>
+    <div>© <span id="year"></span> ACTU — Tous droits réservés</div>
+  </footer>
+
+</div>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// --- Fedapay Paramètres ---
+const FEDAPAY_PUBLIC_KEY = "pk_live_McGxiTj5lNJ7MPzCb_qDx-lW";
+const ENVIRONMENT = "live"; 
+const DESCRIPTION = "Accès Pack ACTU";
+const FORMATION_URL = "success.html";
+
+// --- Prix dynamiques : pack 1 = 501 XOF, pack 2 = 502 XOF, etc. ---
+function getPriceForPack(n) {
+  return 500 + n;  // Pack 1 => 501, Pack 2 => 502, Pack 3 => 503...
+}
+
+// --- Lorsqu'un module est cliqué ---
+document.querySelectorAll(".module").forEach(module => {
+  module.addEventListener("click", () => {
+    const packNumber = parseInt(module.dataset.module);
+    const price = getPriceForPack(packNumber);
+
+    // Initialisation FedaPay pour CE pack uniquement
+    const checkout = FedaPay.init({
+      public_key: FEDAPAY_PUBLIC_KEY,
+      environment: ENVIRONMENT,
+      transaction: {
+        amount: price,
+        description: DESCRIPTION + " — Pack " + packNumber
+      },
+      onComplete: ({ reason, transaction }) => {
+        if (reason === FedaPay.CHECKOUT_COMPLETED) {
+          window.location.href = FORMATION_URL + "?tid=" + encodeURIComponent(transaction?.id || "");
+        } else {
+          alert("❌ Paiement annulé.");
+        }
+      }
+    });
+
+    checkout.open();
+  });
+});
+</script>
+
+</body>
+</html>
